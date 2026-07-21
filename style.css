@@ -1,0 +1,243 @@
+:root {
+  --bg: #f4f7fb;
+  --bg-soft: #ffffff;
+  --border: #dde5ef;
+
+  --blue-dark: #1e3a5f;
+  --blue: #2f6fb0;
+  --blue-light: #6fa8dc;
+
+  --text: #1f2a37;
+  --text-dim: #6b7684;
+
+  --radius: 10px;
+  --transition: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+  padding: 0 0 3rem;
+}
+
+/* Header */
+header {
+  background-color: var(--blue-dark);
+  color: #ffffff;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0.3px;
+}
+
+header p {
+  color: #cfe0f2;
+  margin-top: 0.4rem;
+}
+
+header ul {
+  list-style: none;
+  margin-top: 0.8rem;
+  color: #cfe0f2;
+  font-size: 0.9rem;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  background-color: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+nav a:hover {
+  color: var(--blue);
+  background-color: var(--bg);
+}
+
+/* Secciones */
+main {
+  max-width: 1280px;
+  margin: 2rem auto;
+  padding: 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+section h2 {
+  color: var(--blue-dark);
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.7rem;
+}
+
+section h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1.8rem;
+  background-color: var(--blue);
+  border-radius: 3px;
+}
+
+/* Aulas */
+#dashboard,
+#classrooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+#dashboard h2,
+#classrooms h2 {
+  grid-column: 1 / -1;
+}
+
+.card,
+.classroom {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.card:hover,
+.classroom:hover {
+  border-color: var(--blue-light);
+  transform: translateY(-2px);
+}
+
+.card h3,
+.classroom h3 {
+  color: var(--blue);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p,
+.classroom p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* Formulario de reservas */
+form {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+label {
+  display: block;
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+select,
+input {
+  width: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.8rem;
+  font-size: 1.05rem;
+}
+
+select:focus,
+input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+button {
+  margin-top: 1rem;
+  background-color: var(--blue);
+  color: #ffffff;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 0.7rem 1.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+button:hover {
+  background-color: var(--blue-dark);
+}
+
+/* Tabla de reservas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+thead {
+  background-color: var(--blue-dark);
+}
+
+th {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  color: var(--text-dim);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
