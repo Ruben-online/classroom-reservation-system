@@ -26,31 +26,90 @@ body {
   font-family: "Segoe UI", system-ui, sans-serif;
   line-height: 1.6;
   padding: 0 0 3rem;
+  padding-top: 12rem; /* valor inicial; app.js lo ajusta con la altura real */
+}
+
+/* Contenedor fijo: header + navbar siempre visibles.
+   Usamos position:fixed + transform (en vez de sticky + max-height)
+   para que ocultar el header NO cambie la altura del documento:
+   así no se dispara scroll en cadena y no hay temblor. */
+.site-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(30, 58, 95, 0.15);
+  transition: transform 0.3s ease;
+  transform: translateY(0);
+}
+
+/* Al ocultar, todo el bloque sube exactamente la altura del
+   header (calculada por JS), dejando el navbar pegado arriba. */
+.site-top.header-hidden {
+  transform: translateY(calc(-1 * var(--header-h, 0px)));
 }
 
 /* Header */
 header {
   background-color: var(--blue-dark);
   color: #ffffff;
-  padding: 2.5rem 2rem;
+  padding: 1.4rem 2rem;
   text-align: center;
 }
 
 header h1 {
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   letter-spacing: 0.3px;
 }
 
 header p {
   color: #cfe0f2;
-  margin-top: 0.4rem;
+  margin-top: 0.3rem;
 }
 
-header ul {
-  list-style: none;
-  margin-top: 0.8rem;
+/* Integrantes: desplegable al pasar el mouse (o al enfocar con teclado) */
+.integrantes {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.6rem;
+  cursor: pointer;
+}
+
+.integrantes-toggle {
   color: #cfe0f2;
   font-size: 0.9rem;
+  margin-top: 0 !important;
+}
+
+.integrantes-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.5rem;
+  list-style: none;
+  background-color: var(--blue-dark);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius);
+  padding: 0.7rem 1.2rem;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+.integrantes-list li {
+  color: #cfe0f2;
+  font-size: 0.85rem;
+  padding: 0.15rem 0;
+  text-align: left;
+}
+
+.integrantes:hover .integrantes-list,
+.integrantes:focus-within .integrantes-list,
+.integrantes:focus .integrantes-list {
+  display: block;
 }
 
 /* Navbar */
@@ -96,6 +155,10 @@ section h2 {
   align-items: center;
   justify-content: flex-start;
   gap: 0.7rem;
+}
+
+section {
+  scroll-margin-top: var(--nav-h, 5rem);
 }
 
 section h2::before {
@@ -148,14 +211,27 @@ section h2::before {
   font-size: 0.9rem;
 }
 
+/* Fila: Reservar Aula + Mis Reservas, lado a lado y responsive */
+.reservation-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.reservation-row > div {
+  flex: 1 1 380px;
+  min-width: 0; /* evita que la tabla desborde el contenedor flex */
+}
+
 /* Formulario de reservas */
 form {
   background-color: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 2rem;
-  max-width: 400px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 420px;
 }
 
 label {
@@ -199,6 +275,11 @@ button:hover {
 }
 
 /* Tabla de reservas */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -240,4 +321,65 @@ footer {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ===== Estados agregados en la Parte 3 (JavaScript) ===== */
+
+.oculto {
+  display: none !important;
+}
+
+/* Aula seleccionada en el listado */
+.classroom.selected {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue-light);
+  cursor: pointer;
+}
+
+.classroom {
+  cursor: pointer;
+}
+
+/* Aula marcada como ocupada tras una reserva */
+.classroom.ocupada {
+  border-color: #d98c8c;
+  background-color: #fbecec;
+}
+
+.classroom.ocupada .estado-texto {
+  color: #b23b3b;
+  font-weight: 600;
+}
+
+/* Enlace activo en la navegación */
+nav a.active {
+  color: #ffffff;
+  background-color: var(--blue);
+}
+
+/* Mensajes de retroalimentación del formulario */
+.mensaje {
+  margin-top: 1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.mensaje.exito {
+  background-color: #e3f3e6;
+  color: #2e7d32;
+  border: 1px solid #b6ddba;
+}
+
+.mensaje.error {
+  background-color: #fbecec;
+  color: #b23b3b;
+  border: 1px solid #eec5c5;
+}
+
+small.error {
+  display: block;
+  color: #b23b3b;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
 }

@@ -2,29 +2,38 @@
 
     <h2>Reservar Aula</h2>
 
-    <form>
+    <form id="reservation-form">
 
         <label for="classroom">Seleccione un aula</label>
 
-        <select id="classroom">
-            <option>Aula A-101</option>
-            <option>Aula A-102</option>
-            <option>Aula A-103</option>
+        <select id="classroom" name="classroom">
+            <option value="A-101">Aula A-101</option>
+            <option value="A-102">Aula A-102</option>
+            <option value="A-103">Aula A-103</option>
         </select>
 
         <br><br>
 
         <label for="date">Fecha</label>
-        <input type="date" id="date">
+        <input type="date" id="date" name="date">
+        <small id="date-error" class="error oculto">La fecha no puede ser anterior a hoy.</small>
 
         <br><br>
 
-        <label for="time">Hora</label>
-        <input type="time" id="time">
+        <label for="time-start">Hora de inicio</label>
+        <input type="time" id="time-start" name="time-start">
+
+        <br><br>
+
+        <label for="time-end">Hora de fin</label>
+        <input type="time" id="time-end" name="time-end">
+        <small id="time-error" class="error oculto">La hora de fin debe ser posterior a la hora de inicio.</small>
 
         <br><br>
 
         <button type="submit">Reservar</button>
+
+        <p id="form-message" class="mensaje oculto"></p>
 
     </form>
 
